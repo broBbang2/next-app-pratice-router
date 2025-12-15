@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Next Practice
 
-## Getting Started
+Next.js App Router 기능 연습용 프로젝트입니다. Route Handler API, 검색, 다이내믹 라우팅, Client Component(좋아요 버튼) 동작을 한 번에 테스트합니다.
 
-First, run the development server:
+### 주요 기능
+- 게시글 목록: `/posts`에서 카드 형태로 표시, 좋아요 수 내림차순 정렬
+- 검색: 입력 시 `/api/posts?q=검색어` 호출, 제목/내용 포함 키워드 필터
+- 좋아요: Client Component(`LikeButton`)로 로컬에서 카운트 증가
+- 상세 페이지: `/posts/[id]`에서 단건 조회 및 좋아요 버튼 표시
+- API: `app/api/posts/route.js` Route Handler에서 검색 로직 제공
 
+### 실행 방법
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 브라우저에서 http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 파일 구조
+- `app/page.jsx`: 홈
+- `app/posts/page.jsx`: 게시글 목록 + 검색 UI
+- `app/posts/[id]/page.jsx`: 상세 페이지
+- `app/api/posts/route.js`: 게시글 검색 API
+- `app/lib/posts.service.js`: 데이터 필터/정렬 로직
+- `app/components/*`: Header, PostCard, SearchBar, LikeButton
